@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Cairo", system-ui, -apple-system, sans-serif;
+  --font-arabic: "Cairo", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-navy-950: #040d19;
+  --color-navy-900: #071426;
+  --color-navy-800: #0c213d;
+  --color-navy-700: #133159;
+  --color-navy-600: #1e4675;
+  --color-teal-500: #14b8a6;
+  --color-teal-600: #0d9488;
+  --color-cyan-400: #22d3ee;
+  --color-cyan-500: #06b6d4;
+  --color-cyan-600: #0891b2;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  background-color: #f3f7fb;
+  color: #0b1b2e;
+  overflow-x: hidden;
+}
+
+html[dir="rtl"],
+html[dir="rtl"] body {
+  font-family: var(--font-arabic);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Keep technical numeric readouts crisp in LTR even inside RTL layout */
+.ltr-nums {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Subtle circuit grid pattern for navy visualization panels */
+.bg-circuit-grid {
+  background-color: #071426;
+  background-image:
+    linear-gradient(to right, rgba(34, 211, 238, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 211, 238, 0.055) 1px, transparent 1px),
+    radial-gradient(circle at 20% 25%, rgba(6, 182, 212, 0.14), transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(20, 184, 166, 0.12), transparent 45%);
+  background-size: 28px 28px, 28px 28px, 100% 100%, 100% 100%;
+}
+
+/* Subtle medical light grid for data workspace */
+.bg-clinical-canvas {
+  background-color: #f3f7fb;
+  background-image:
+    linear-gradient(to right, rgba(12, 33, 61, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(12, 33, 61, 0.025) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+@keyframes flowDash {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-flow-dash {
+  animation: flowDash 1.4s linear infinite;
+}
+
+.animate-flow-dash-fast {
+  animation: flowDash 0.7s linear infinite;
+}
+
+@keyframes signalSweep {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+.animate-signal-sweep {
+  animation: signalSweep 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes signalPulseBar {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.animate-signal-pulse-bar {
+  animation: signalPulseBar 1.8s linear infinite;
+}
+
+@keyframes signalPulseBarRtl {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-220%);
+  }
+}
+
+html[dir="rtl"] .animate-signal-pulse-bar {
+  animation: signalPulseBarRtl 1.8s linear infinite;
+}
+
+/* Ensure Recharts containers stay crisp in RTL */
+.recharts-wrapper {
+  direction: ltr;
+}
+
+/* Clean custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(12, 33, 61, 0.18);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(12, 33, 61, 0.32);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-flow-dash,
+  .animate-flow-dash-fast,
+  .animate-signal-sweep,
+  .animate-signal-pulse-bar {
+    animation: none;
+  }
+}
+
+@media print {
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+  }
+  .print-only-full {
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Smart Health Monitoring with TensorFlow and IoT",
+  "description": "Interactive software-only simulation demonstrating a Raspberry Pi IoT health monitoring device, live vitals telemetry, data preprocessing, TensorFlow neural network training, evaluation, and virtual deployment.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
